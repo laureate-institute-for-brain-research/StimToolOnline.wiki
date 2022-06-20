@@ -16,7 +16,7 @@ $ apt install npm
 ```
 # 2. Clone Repo
 
-`$ git clone https://github.com/laureate-institute-for-brain-research/Online-StimTool.git`
+`$ git clone https://github.com/laureate-institute-for-brain-research/StimToolOnline.git`
 
 
 # 3. Setup Mysql & Confgiure
