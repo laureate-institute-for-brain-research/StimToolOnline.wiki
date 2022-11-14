@@ -170,5 +170,34 @@ In a function routine, call: `g.text_game_number.setAutoDraw(true)`. Notice in a
  
 See the api for other classes.
 
+# Output Data
+Output data is handled by the `/save` route. [Line 161](https://github.com/laureate-institute-for-brain-research/StimToolOnline/blob/main/stimtoolapi.js#L161). 
+During the task I have a function called sendData():
+```js
+function sendData() {
+   $.ajax({
+      type: "POST",
+      url: '/save',
+      data: {
+         "trials_data": trials_data,
+         "expInfo": expInfo
+      },
+      dataType: 'JSON',
+      success: function(data) {
+         console.log(data)
+      }
+   })
+}
+```
+In any routine i just call `sendData()`. Usually at the end of a single trial (the blockRoutineEnd) routine.
+And what gets send is the trials_data variable which is an array of dictionary rows added by the [mark_event()](https://github.com/laureate-institute-for-brain-research/StimToolOnline/blob/main/public/js/StimToolLib.js#L126).
+
+Similar to the python version, when adding 'marking an event, call the mark event function and supply it with the globalClock, trial index, trial type event type, response time, response and result value.
+
+This trials_data then gets written to a file on the backend where it places in DataSink. under StimToolOnline. The folder it get saved to is the name of the study.
+
+The filename includes the subject id, the time point, and date timestamp of when the task was run. If a subject is running a task, this file gets updated throughout the trial. This way, if the task run ends abruptly for some reason (maybe network disconnect or subject closes window), the data is ther from the last sendData() function call in the task routine.
+
+
 ## Conclusion
 What's helped for me is to just look at the example code and understanding what the line is doing. This probably a better help in trying to understand how it works usually better then reading a set of instructions like this one -_-
