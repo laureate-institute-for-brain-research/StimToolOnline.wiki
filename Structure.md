@@ -168,3 +168,7 @@ During initialization, you can set the parameters for the class object. See the 
 2. set draw
 In a function routine, call: `g.text_game_number.setAutoDraw(true)`. Notice in a that we are only setting auto draw whereas in python we would call `draw()`. This is because since a function is called for each frame, we set the text to auto draw on the screen on each function call.
  
+See the api for other classes.
+
+## Conclusion
+What's helped for me is to just look at the example code and understanding what the line is doing. This probably a better help in trying to understand how it works usually better then reading a set of instructions like this one -_-
