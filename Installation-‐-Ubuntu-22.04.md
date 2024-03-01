@@ -5,8 +5,8 @@ Main Steps are:
 1. [Install Dependencies](#1-install-dependencies)
 2. [User and Groups Setup](#2-user-group-setup)
 2. [Clone repo](#3-clone-repo)
-3. [Setup Mysql & Confgiure](#4-Setup-Mysql-&-Confgiure)
-4. [Configure Nginx](#5-configure-nginx)
+3. [Setup Mysql](#4-Setup-Mysql)
+4. [Configure Nginx](#5-Setup-NGINX)
 5. [Setup PM2](#6-Setup-PM2)
 
 # 1. Install Dependencies
@@ -25,7 +25,7 @@ sudo usermod -aG stimtool_admins,pm2_admins admin
 `$ git clone https://github.com/laureate-institute-for-brain-research/StimToolOnline.git`
 
 
-# 4. Setup Mysql & Confgiure
+# 4. Setup Mysql
 mysql is used to store database.
 
 `$ sudo systemctl start mysqld`
@@ -104,7 +104,7 @@ Once you see this message:
 Exit the node process by pressint *Ctrl + C*
 
 
-# 5. Configure Nginx
+# 5. Configure NGINX
 
 Make All Traffic Secure using nginx
 Edit the configuration file:
