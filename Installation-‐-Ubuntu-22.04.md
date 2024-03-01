@@ -24,6 +24,7 @@ sudo usermod -aG stimtool_admins,pm2_admins admin
 ```
 #If not an admin of the LIBR organization, skip the first couple steps and use https to clone repo
 #As the stimtool user, create a ssh key-pair
+sudo su stimtool
 ssh-keygen
 #Add to the repo as a deploy key
 git clone --config core.sharedRepository=true git@github.com:laureate-institute-for-brain-research/StimToolOnline.git 
