@@ -1,5 +1,5 @@
 # Installation Steps
-Installation steps on Ubuntu 22 LTS. These installation steps were made in an attempt to find a balance between security and accessibility.
+Installation steps on Ubuntu 22 LTS. These installation steps were made in an attempt to find a balance between security and accessibility. These instructions assume you have a local admin user on the machine called "admin"
 
 Main Steps are:
 1. [Install Dependencies](#1-install-dependencies)
@@ -11,11 +11,15 @@ Main Steps are:
 
 # 1. Install Dependencies
 ```
-$ apt install -y nginx
-$ apt install -y mysql-server
-$ sudo apt install nodejs
-$ apt install npm
+sudo apt install -y nginx mysql-server nodejs npm
 ```
+# 2. Setup service account and groups
+```
+sudo useradd -d /opt/stimtool -m -r -s /bin/bash stimtool
+sudo groupadd stimtool_admins && sudo groupadd pm2_admins
+sudo usermod -aG stimtool_admins,pm2_admins admin
+```
+
 # 3. Clone Repo
 
 `$ git clone https://github.com/laureate-institute-for-brain-research/StimToolOnline.git`
