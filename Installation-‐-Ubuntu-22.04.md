@@ -73,7 +73,7 @@ MySQL v8 default authentication plug was changed so need to be reverted back to 
 
 `mysql> flush privileges;`
 
-Lastly for this user, all ALL privelges need to be granted to work with the database.
+Lastly for this user, all ALL privileges need to be granted to work with the database.
 
 `mysql> GRANT ALL PRIVILEGES ON stimtool.* TO 'weblogin'@'localhost';`
 
@@ -201,15 +201,10 @@ server {
 }
 ```
 
-### Place CERT and KEY and allow nginx to ready the files
+### Place CERT and KEY and allow nginx to read the files
 Copy your wildcard_full_chain.crt to the **snippets** folder
 Copy your wildecard_private.key to the *snippits** folder
 
-Change the label (aka selinux context) of the file to something that nginx permitted to open:
-```
-$ chcon -t httpd_config_t /etc/nginx/snippets/wildcard_full_chain.crt 
-$ chcon -t httpd_config_t /etc/nginx/snippets/wildcard_private.key
-```
 Test nginx configuration
 
 ```
@@ -217,9 +212,6 @@ $ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
-
-### Allow SELinux Connection:
-`sudo setsebool -P httpd_can_network_connect true`
 
 ### Start nginx
 `sudo systemctl start nginx`
@@ -258,7 +250,7 @@ Default is to rotate every day @midnight
 
 Logs are stored in **~/.pm2/logs**
 
-It will prompt you to copy/paste the command. Do so and you should see it create a systemctl for the the pm2 service. This will not star the pm2 service along with the node.js app everytime the server restarts.
+It will prompt you to copy/paste the command. Do so and you should see it create a systemctl for the pm2 service. This will now start the pm2 service along with the node.js app every time the server restarts.
 
 
 ---
