@@ -4,10 +4,11 @@ Installation steps on Ubuntu 22 LTS. These installation steps were made in an at
 Main Steps are:
 1. [Install Dependencies](#1-install-dependencies)
 2. [User and Groups Setup](#2-user-group-setup)
-2. [Clone repo](#3-clone-repo)
-3. [Setup Mysql](#4-Setup-Mysql)
-4. [Configure Nginx](#5-Setup-NGINX)
-5. [Setup PM2](#6-Setup-PM2)
+3. [Clone repo](#3-clone-repo)
+4. [Setup Mysql](#4-Setup-Mysql)
+5. [Prep application}(#5-Prep-Application)
+6. [Configure Nginx](#6-Setup-NGINX)
+7. [Setup PM2](#7-Setup-PM2)
 
 # 1. Install Dependencies
 ```
@@ -79,7 +80,8 @@ Lastly for this user, all ALL privileges need to be granted to work with the dat
 
 Done. This mysql user is ready to work with the application.
 
-Save these in a file called .env
+# 5. Prep Application
+Create a new file called .env in the application directory.
 
 Contents should look like
 ```
@@ -97,7 +99,13 @@ MAILGUN_DOMAIN=AXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 DASHBOARD_USER=brain
 DASHBOARD_PASSWORD=######
 ```
-Run *stimtool.js* for the first time for the application to create the necesary tables.
+
+Install application node dependencies
+```
+cd /opt/stimtool/StimtoolOnline
+sudo -u stimtool npm install
+```
+Run *stimtool.js* for the first time for the application to create the necessary tables.
 
 `$ node stimtool.js`
 
@@ -171,7 +179,7 @@ ssl_dhparam /etc/nginx/dhparam.pem;
 ```
 
 ### Configure Domain to use SSL
-`sudo nano /etc/nginx/sites-enabled/default`
+`sudo nano /etc/nginx/sites-available/stimtool.conf`
 Paste Below, but replace the domain **app.example.com** with your domain
 ```
 # HTTPS — proxy all requests to the Node app
@@ -220,24 +228,28 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 `sudo systemctl enable nginx.service`
 
 # 6. Setup PM2
-PM2 is a process manageement that handles all process relating to node tasks.
-Like restartin the process during an error, and starting up the application during a restart.
+PM2 is used to monitor the application. And is a background service that restarts the node application file if it crashes. First register this service to systemd to ensure that the application restarts when the machine restarts. 
 
-Install pm2.
+`pm2 startup systemd`
 
-`sudo npm install -g`
+At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy the command and jump back into your admin user to run it. Stay on the admin account for the next couple steps until it's specified to become lcaccount again.
 
-Register this service to systemd to ensure that the application restarts when the machine restarts. 
+Make a directory for pm2 that the pm2_admins will be able to access. In this case, we are putting it in /opt alongside the lc directory
+'sudo mkdir /opt/pm2'
 
-`sudo pm2 startup systemd`
+Update permissions on the /opt/pm2 directory
+```
+sudo chgrp -R pm2_admins /opt/pm2
+sudo chmod -R 770 /opt/pm2
+sudo chmod g+s /opt/pm2
+```
+Update the .bashrc file for lcaccount and admin to point towards the new pm2 directory
 
-Run the command below to allow pm2 to startup after every reboot.
+'export PM2_HOME=/opt/pm2'
 
-`pm2 startup`
+Jump back into the lcaccount and run the **lc.js** application, specifying the location to put pm2 files
 
-Run the **stimtool.js** application 
-
-`pm2 start stimtool.js`
+`PM2_HOME=/opt/pm2 pm2 start /opt/lc/Tulsa-Life-Chart/lc.js`
 
 Save the current process
 
@@ -248,9 +260,7 @@ Default is to rotate every day @midnight
 
 `pm2 install pm2-logrotate`
 
-Logs are stored in **~/.pm2/logs**
-
-It will prompt you to copy/paste the command. Do so and you should see it create a systemctl for the pm2 service. This will now start the pm2 service along with the node.js app every time the server restarts.
+Logs are stored in **/opt/pm2/logs**
 
 
 ---
