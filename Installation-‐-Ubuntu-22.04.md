@@ -6,7 +6,7 @@ Main Steps are:
 2. [User and Groups Setup](#2-user-group-setup)
 3. [Clone repo](#3-clone-repo)
 4. [Setup Mysql](#4-Setup-Mysql)
-5. [Prep application}(#5-Prep-Application)
+5. [Prep application](#5-Prep-Application)
 6. [Configure Nginx](#6-Setup-NGINX)
 7. [Setup PM2](#7-Setup-PM2)
 
