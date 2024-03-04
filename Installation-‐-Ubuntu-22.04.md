@@ -123,17 +123,10 @@ Make All Traffic Secure using nginx
 Edit the configuration file:
 
 `$ sudo vi /etc/nginx/nginx.conf`
-Make sure it has these settings below
+Make sure it has this setting below
 ```
 http {
     server_tokens off; # Prevents people from seeing node/express version
-}
-
-# HTTP — redirect all traffic to HTTPS
-server {
-    listen 80;
-    listen [::]:80 default_server ipv6only=on;
-    return 301 https://$host$request_uri;
 }
 ```
 
@@ -206,6 +199,13 @@ server {
         proxy_cache_bypass $http_upgrade;
         proxy_redirect off;
     }
+}
+
+# HTTP — redirect all traffic to HTTPS
+server {
+    listen 80;
+    listen [::]:80 default_server ipv6only=on;
+    return 301 https://$host$request_uri;
 }
 ```
 
