@@ -232,10 +232,12 @@ PM2 is used to monitor the application. And is a background service that restart
 
 `pm2 startup systemd`
 
-At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy the command and jump back into your admin user to run it. Stay on the admin account for the next couple steps until it's specified to become lcaccount again.
+At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy the command and jump back into your admin user to run it. Stay on the admin account for the next couple steps until it's specified to become stimtool again.
 
-Make a directory for pm2 that the pm2_admins will be able to access. In this case, we are putting it in /opt alongside the lc directory
-'sudo mkdir /opt/pm2'
+Make a directory for pm2 that the pm2_admins will be able to access. In this case, we are putting it in /opt alongside the stimtool directory
+```
+sudo mkdir /opt/pm2
+```
 
 Update permissions on the /opt/pm2 directory
 ```
