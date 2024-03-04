@@ -27,7 +27,7 @@ sudo usermod -aG stimtool_admins,pm2_admins admin
 #As the stimtool user, create a ssh key-pair
 sudo su stimtool
 ssh-keygen
-#Add to the repo as a deploy key
+#Add to the repo as a deploy key: https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
 git clone --config core.sharedRepository=true git@github.com:laureate-institute-for-brain-research/StimToolOnline.git 
 ```
 
