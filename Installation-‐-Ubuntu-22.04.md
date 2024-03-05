@@ -19,6 +19,7 @@ sudo apt install -y nginx mysql-server nodejs npm
 sudo useradd -d /opt/stimtool -m -r -s /bin/bash stimtool
 sudo groupadd stimtool_admins && sudo groupadd pm2_admins
 sudo usermod -aG stimtool_admins,pm2_admins admin
+sudo chgrp -R stimtool_admins /opt/stimtool
 ```
 
 # 3. Clone Repo
