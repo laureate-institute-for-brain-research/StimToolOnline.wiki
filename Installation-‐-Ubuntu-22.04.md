@@ -228,7 +228,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 `sudo systemctl enable nginx.service`
 
 # 6. Setup PM2
-PM2 is used to monitor the application. And is a background service that restarts the node application file if it crashes. First register this service to systemd to ensure that the application restarts when the machine restarts. 
+PM2 is used to monitor the application. And is a background service that restarts the node application file if it crashes. First register this service to systemd to ensure that the application restarts when the machine restarts. Run this command as the stimtool user. 
 
 `pm2 startup systemd`
 
@@ -245,13 +245,16 @@ sudo chgrp -R pm2_admins /opt/pm2
 sudo chmod -R 770 /opt/pm2
 sudo chmod g+s /opt/pm2
 ```
-Update the .bashrc file for lcaccount and admin to point towards the new pm2 directory
+Update the .bashrc file for stimtooland admin to point towards the new pm2 directory
 
 'export PM2_HOME=/opt/pm2'
 
-Jump back into the lcaccount and run the **lc.js** application, specifying the location to put pm2 files
+Jump back into the stimtool account and run the **stimtool.js** application, specifying the location to put pm2 files
 
-`PM2_HOME=/opt/pm2 pm2 start /opt/lc/Tulsa-Life-Chart/lc.js`
+```
+cd /opt/stimtool/StimToolOnline
+PM2_HOME=/opt/pm2 pm2 start /opt/stimtool/StimToolOnline/stimtool.js
+```
 
 Save the current process
 
