@@ -40,19 +40,15 @@ Run the secure installation:
  
 `$ sudo mysql_secure_installation`
 
-It will prompt you to change your root password. Setup a new password.
-```
-Output
-The existing password for the user account root has expired. Please set a new password.
-
-New password:
-```
-
-Once you have mysql setup, we must now setup a user account for stimtool.
+Once you have mysql setup, we'll set a password on root and setup a user account for stimtool.
 
 Become the mysql root user using the command:
 
-`$ mysql -u root -p`
+`$ mysql -u root`
+
+And set the root password:
+
+`ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'pick_a_strong_password';`
 
 Create the **stimtool** database.
 
@@ -60,19 +56,14 @@ Create the **stimtool** database.
 
 Generate a secure password, and use it in the example below instead of REPLACEME. Save this password to the password vault.
 
-Create the database user weblogin for communication with the database. And give ALL PRIVILEGES.
+Create the database user weblogin for communication with the database. MySQL v8 default authentication plug was changed so need to be reverted back to work with sequelize.
 
-`mysql> CREATE USER 'weblogin'@'localhost' IDENTIFIED BY 'REPLACEME';`
-
-MySQL v8 default authentication plug was changed so need to be reverted back to work with sequelize.
-
-`mysql> ALTER USER 'weblogin'@'localhost' IDENTIFIED WITH mysql_native_password BY 'REPLACEME';`
-
-`mysql> flush privileges;`
+`mysql> CREATE USER 'weblogin'@'localhost' IDENTIFIED WITH mysql_native_password BY 'REPLACEME';`
 
 Lastly for this user, all ALL privileges need to be granted to work with the database.
 
 `mysql> GRANT ALL PRIVILEGES ON stimtool.* TO 'weblogin'@'localhost';`
+`mysql> flush privileges;`
 
 Done. This mysql user is ready to work with the application.
 
