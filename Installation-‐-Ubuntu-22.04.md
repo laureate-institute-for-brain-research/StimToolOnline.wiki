@@ -12,7 +12,7 @@ Main Steps are:
 
 # 1. Install Dependencies
 ```
-sudo apt install -y nginx mysql-server nodejs npm
+sudo apt install -y nginx mysql-server nodejs npm && sudo npm install pm2@latest -g
 ```
 # 2. Setup service account and groups
 ```
