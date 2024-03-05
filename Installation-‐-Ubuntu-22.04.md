@@ -209,6 +209,13 @@ nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
 
+Link the stimtool config to sites-enabled and remove the default file
+```
+sudo ln -s /etc/nginx/sites-available/stimtool.conf /etc/nginx/sites-enabled
+sudo rm /etc/nginx/sites-enabled/default
+```
+
+
 ### Start nginx
 `sudo systemctl start nginx`
 
