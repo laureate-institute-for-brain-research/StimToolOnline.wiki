@@ -36,10 +36,6 @@ mysql is used to store database.
 
 `$ sudo systemctl start mysqld`
 
-Grap the temporary password:
-
-`$ sudo grep 'temporary password' /var/log/mysqld.log`
-
 Run the secure installation:
  
 `$ sudo mysql_secure_installation`
