@@ -6,13 +6,14 @@ Main Steps are:
 2. [User and Groups Setup](#2-user-group-setup)
 3. [Clone repo](#3-clone-repo)
 4. [Setup Mysql](#4-Setup-Mysql)
-5. [Prep application](#5-Prep-Application)
-6. [Configure Nginx](#6-Setup-NGINX)
-7. [Setup PM2](#7-Setup-PM2)
+5. [Prep Nodejs](#5-Prep-Nodejs)
+6. [Prep application](#6-Prep-Application)
+7. [Configure Nginx](#7-Setup-NGINX)
+8. [Setup PM2](#8-Setup-PM2)
 
-# 1. Install Dependencies
+# 1. Install System Dependencies
 ```
-sudo apt install -y nginx mysql-server nodejs npm && sudo npm install pm2@latest -g
+sudo apt install -y nginx mysql-server
 ```
 # 2. Setup service account and groups
 ```
@@ -68,7 +69,31 @@ Lastly for this user, all ALL privileges need to be granted to work with the dat
 
 Done. This mysql user is ready to work with the application.
 
-# 5. Prep Application
+# 5. Prep Nodejs
+Install NVM, then use it to install the latest version of node. I'd encourage reviewing the script before piping to bash
+```
+sudo su stimtool
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+nvm install --lts
+```
+Exit out of the stimtool user, then move back into it to apply changes to environment variables and PATH
+
+Install the npm update check tool, then check for updates and install packages
+```
+npm install -g npm-check-updates
+ncu -u
+npm install
+```
+
+Temporaryily(?) override the minimist package being installed as a dependency to patch some critical vulnerabilities. Do this by opening package.json and adding:
+
+overrides: {
+  "minimist":"1.2.6"
+},
+
+run `npm install` again to catch the change
+
+# 6. Prep Application
 Create a new file called .env in the application directory.
 
 Contents should look like
@@ -105,7 +130,7 @@ Once you see this message:
 Exit the node process by pressint *Ctrl + C*
 
 
-# 5. Configure NGINX
+# 7. Configure NGINX
 
 Make All Traffic Secure using nginx
 Edit the configuration file:
@@ -222,7 +247,7 @@ sudo rm /etc/nginx/sites-enabled/default
 ### Start nginx after restart
 `sudo systemctl enable nginx.service`
 
-# 6. Setup PM2
+# 8. Setup PM2
 PM2 is used to monitor the application. And is a background service that restarts the node application file if it crashes. First register this service to systemd to ensure that the application restarts when the machine restarts. Run this command as the stimtool user. 
 
 `pm2 startup systemd`
