@@ -83,6 +83,7 @@ Install the npm update check tool, then check for updates and install packages
 npm install -g npm-check-updates
 ncu -u
 npm install
+npm install pm2@latest -g
 ```
 
 Temporaryily(?) override the minimist package being installed as a dependency to patch some critical vulnerabilities. Do this by opening package.json and adding:
