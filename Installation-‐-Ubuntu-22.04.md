@@ -294,8 +294,11 @@ Logs are stored in **/opt/pm2/logs**
 ---
 
 **At this point the application should now be up.**
-Jump back into the admin user and remove stimtool from the sudo group
-`sudo gpasswd --delete stimtool sudo`
+Jump back into the admin user and remove stimtool from the sudo group and remove the password
+```
+sudo gpasswd --delete stimtool sudo
+sudo passwd --delete stimtool
+```
 
 Go to the IP address using a webbrowser.
 example:
