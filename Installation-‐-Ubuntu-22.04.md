@@ -255,7 +255,7 @@ PM2 is used to monitor the application. And is a background service that restart
 
 `pm2 startup systemd`
 
-At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy and paste and run the command as the stimtool user.
+At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy and paste the command into the terminal. **Before** you execute it, change --hp from /opt/stimtool to /opt/pm2.
 
 Make a directory for pm2 that the pm2_admins will be able to access. In this case, we are putting it in /opt alongside the stimtool directory
 ```
