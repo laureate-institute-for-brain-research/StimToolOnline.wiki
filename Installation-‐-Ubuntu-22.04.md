@@ -21,6 +21,8 @@ sudo useradd -d /opt/stimtool -m -r -s /bin/bash stimtool
 sudo groupadd stimtool_admins && sudo groupadd pm2_admins
 sudo usermod -aG stimtool_admins,pm2_admins admin
 sudo chgrp -R stimtool_admins /opt/stimtool
+sudo passwd stimtool #Enter strong password at prompt
+sudo usermod -aG sudo stimtool #This is needed for pm2 setup, it'll be removed later
 ```
 
 # 3. Clone Repo
@@ -253,7 +255,7 @@ PM2 is used to monitor the application. And is a background service that restart
 
 `pm2 startup systemd`
 
-At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy the command and jump back into your admin user to run it. Stay on the admin account for the next couple steps until it's specified to become stimtool again.
+At the end of this command running, there will be a command that you can copy and paste to setup startup script. Copy and paste and run the command as the stimtool user.
 
 Make a directory for pm2 that the pm2_admins will be able to access. In this case, we are putting it in /opt alongside the stimtool directory
 ```
@@ -266,11 +268,11 @@ sudo chgrp -R pm2_admins /opt/pm2
 sudo chmod -R 770 /opt/pm2
 sudo chmod g+s /opt/pm2
 ```
-Update the .bashrc file for stimtooland admin to point towards the new pm2 directory
+Update the .bashrc file for stimtool and admin to point towards the new pm2 directory
 
 'export PM2_HOME=/opt/pm2'
 
-Jump back into the stimtool account and run the **stimtool.js** application, specifying the location to put pm2 files
+run the **stimtool.js** application, specifying the location to put pm2 files
 
 ```
 cd /opt/stimtool/StimToolOnline
@@ -292,6 +294,8 @@ Logs are stored in **/opt/pm2/logs**
 ---
 
 **At this point the application should now be up.**
+Jump back into the admin user and remove stimtool from the sudo group
+`sudo gpasswd --delete stimtool sudo`
 
 Go to the IP address using a webbrowser.
 example:
